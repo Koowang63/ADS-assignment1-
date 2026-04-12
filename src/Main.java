@@ -26,6 +26,7 @@ public class Main {
             }
         }
     }
+
 //2
     static void task2(Scanner sc) {
         int n = sc.nextInt();
