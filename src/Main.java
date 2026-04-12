@@ -1,70 +1,142 @@
-import java.util.Scanner;
+import java.util.*;
+
 public class Main {
+//1
+    static void task1(Scanner sc) {
+        int n = sc.nextInt();
+        ArrayList<ArrayList<Integer>> lines = new ArrayList<>();
 
-    //1 sum of the squares
-    public static int SumofSquares(int n) {
-        if (n == 1) return 1;  //when n=1 just return 1
+        for (int i = 0; i < n; i++) {
+            int d = sc.nextInt();
+            ArrayList<Integer> line = new ArrayList<>();
+            for (int j = 0; j < d; j++) {
+                line.add(sc.nextInt());
+            }
+            lines.add(line);
+        }
 
-        return n * n + SumofSquares(n - 1);  //recursive, add n^2 and call function with n-1
+        int q = sc.nextInt();
+        for (int i = 0; i < q; i++) {
+            int x = sc.nextInt();
+            int y = sc.nextInt();
+            try {
+                System.out.println(lines.get(x - 1).get(y - 1));
+            } catch (Exception e) {
+                System.out.println("ERROR!");
+            }
+        }
     }
-    //time complexity O(n), function runs n times
+//2
+    static void task2(Scanner sc) {
+        int n = sc.nextInt();
+        ArrayList<Integer> list = new ArrayList<>();
 
+        for (int i = 0; i < n; i++) {
+            list.add(sc.nextInt());
+        }
 
-    //2 sum of elements of the array
-    public static int SumArray(int[] arr, int n) {
-        if (n == 1) return arr[0];  //only one element left
+        int q = sc.nextInt();
+        for (int i = 0; i < q; i++) {
+            String type = sc.next();
 
-        return arr[n - 1] + SumArray(arr, n - 1);  //add last element and call for smaller array
+            if (type.equals("Insert")) {
+                int x = sc.nextInt();
+                int y = sc.nextInt();
+                list.add(x, y);
+            } else {
+                int x = sc.nextInt();
+                list.remove(x);
+            }
+        }
+
+        for (int num : list) System.out.print(num + " ");
+        System.out.println();
     }
-    //time complexity O(n), each element walks from process once
-    //space complexity O(n) because of recursive calls
+//3
+    static void task3(Scanner sc) {
+        int n = sc.nextInt();
+        Deque<Integer> shelf = new ArrayDeque<>();
 
+        for (int i = 0; i < n; i++) {
+            int type = sc.nextInt();
 
-    //3 sum of powers
-    public static int SumofPowers(int b, int n) {
-        if (n == 0) return 1; //b^0=1
-
-        return power(b, n) + SumofPowers(b, n - 1); //add current power and go smaller
+            if (type == 1) shelf.addFirst(sc.nextInt());
+            else if (type == 2) shelf.addLast(sc.nextInt());
+            else if (type == 3) System.out.println(shelf.removeFirst());
+            else System.out.println(shelf.removeLast());
+        }
     }
 
-    public static int power(int b, int n) {  //function to find out b^n by recursion
-        if (n == 0) return 1;   //each 0 power equals to 1
-        return b * power(b, n - 1);   //multiply b with smaller power
+    static void insertAtBottom(Stack<Integer> s, int x) {
+        if (s.isEmpty()) {
+            s.push(x);
+            return;
+        }
+        int top = s.pop();
+        insertAtBottom(s, x);
+        s.push(top);
     }
-    //time complexity O(n^2), SumofPowers runs n times and each time power() runs up to n times
-    //space complexity O(n)
 
-
-    //4 reverse sequence
-    public static void printReverse(int n, Scanner sc) {
-        if (n == 0) return;  //stop when no numbers left
-        int x = sc.nextInt();   //read each number
-        printReverse(n - 1, sc);  //go smaller
-        System.out.print(x + " ");   //gives reverse order
+    static void reverseStack(Stack<Integer> s) {
+        if (s.isEmpty()) return;
+        int top = s.pop();
+        reverseStack(s);
+        insertAtBottom(s, top);
     }
-    //time complexity O(n) because each number is read and printed once
-    //space complexity O(n), recursion stack
+//4
+    static void task4() {
+        Stack<Integer> s = new Stack<>();
+        s.push(9);
+        s.push(1);
+        s.push(3);
+        s.push(5);
+        s.push(7);
 
+        reverseStack(s);
+
+        while (!s.isEmpty()) {
+            System.out.print(s.pop() + " ");
+        }
+        System.out.println();
+    }
+
+    static int countStudents(int[] students, int[] samsas) {
+        Queue<Integer> q = new LinkedList<>();
+        Stack<Integer> st = new Stack<>();
+
+        for (int x : students) q.add(x);
+        for (int i = samsas.length - 1; i >= 0; i--) st.push(samsas[i]);
+
+        int count = 0;
+
+        while (!q.isEmpty() && count < q.size()) {
+            if (q.peek().equals(st.peek())) {
+                q.poll();
+                st.pop();
+                count = 0;
+            } else {
+                q.add(q.poll());
+                count++;
+            }
+        }
+
+        return q.size();
+    }
+//5
+    static void task5() {
+        int[] students = {1,1,0,0};
+        int[] samsas = {0,1,0,1};
+        System.out.println(countStudents(students, samsas));
+    }
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        // first task
-        int n1 = sc.nextInt();   //input
-        System.out.println("1. Sum of squares: " + SumofSquares(n1));
-
-        // second task
-        int[] arr = {1, 2, 3, 4};
-        System.out.println("2. Sum of array: " + SumArray(arr, arr.length));
-
-        // third task
-        int b = sc.nextInt();
-        int n3 = sc.nextInt();
-        System.out.println("3. Sum of powers: " + SumofPowers(b, n3));
-
-        // fourth task
-        int n4 = sc.nextInt();
-        printReverse(n4, sc);
+        task1(sc);
+        task2(sc);
+        task3(sc);
+        task4();
+        task5();
 
         sc.close();
     }
